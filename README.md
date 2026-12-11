@@ -19,6 +19,10 @@ Download niconico with ass.
 
 --format, -f FORMAT    Video quality (format) passed to yt-dlp -f. e.g. bestvideo+bestaudio
 
+--concurrent-fragments, -N N
+                       Number of fragments downloaded concurrently, passed to yt-dlp -N.
+                       Effective for HLS/DASH (niconico uses HLS). e.g. 4
+
 
 python convert_json_to_ass.py PATH
 
