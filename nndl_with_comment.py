@@ -11,6 +11,8 @@ parser.add_argument("url", help="動画のURL")
 parser.add_argument("-l", "--location", help="作業ディレクトリ")
 parser.add_argument("-s", "--skip-download", action="store_true", help="コメントのみダウンロード（動画はスキップ）")
 parser.add_argument("-f", "--format", help="yt-dlpに渡す品質（フォーマット）指定 例: bestvideo+bestaudio, 22")
+parser.add_argument("-N", "--concurrent-fragments", type=int, metavar="N",
+                    help="yt-dlpに渡す同時ダウンロードフラグメント数（HLS/DASHで有効） 例: 4")
 args = parser.parse_args()
 
 # workdirの決定
@@ -39,6 +41,10 @@ else:
     ytdlp_cmd.extend(["--print", "after_move:filepath"])
 if args.format:
     ytdlp_cmd.extend(["-f", args.format])
+if args.concurrent_fragments is not None:
+    if args.concurrent_fragments < 1:
+        sys.exit("--concurrent-fragments には1以上の整数を指定してください")
+    ytdlp_cmd.extend(["-N", str(args.concurrent_fragments)])
 ytdlp_cmd.append(url)
 
 # yt-dlp 実行（バイトで受け取る）
